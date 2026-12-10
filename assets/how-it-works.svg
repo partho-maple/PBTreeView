@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="t d">
+  <title id="t">How PBTreeView works</title>
+  <desc id="d">JSON data is mapped to RelationshipDetails, PBTreeViewDataHandler flattens it into PBTreeViewNodeItem rows for a UITableView. Tapping a cell posts TreeNodeButtonClicked, the handler refreshes the nodes and posts RelodeTreeView, and the table reloads.</desc>
+  <style>
+    .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .mono{font-family:SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+    .box{fill:#161b26;stroke:#2a3142;stroke-width:1.5}
+    .hot{stroke:#F05138}
+    .k{font-size:12px;fill:#8b93a7;letter-spacing:1.5px;font-weight:600}
+    .v{font-size:15px;fill:#e6e9ef}
+    .flow{stroke:#F05138;stroke-width:2;fill:none;stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+    .back{stroke:#4cc38a;stroke-width:2;fill:none;stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+    .pulse{animation:pulse 2.4s ease-in-out infinite}
+    @keyframes dash{to{stroke-dashoffset:-28}}
+    @keyframes pulse{0%,100%{stroke-opacity:.35}50%{stroke-opacity:1}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="1200" height="330" rx="18" fill="#0b0f17"/>
+  <text x="40" y="44" class="sans" font-size="13" font-weight="600" letter-spacing="3" fill="#FA7343">HOW IT WORKS</text>
+
+  <!-- forward pipeline -->
+  <g class="sans">
+    <rect class="box" x="40" y="70" width="230" height="86" rx="12"/>
+    <text x="60" y="100" class="k">1 · DATA</text>
+    <text x="60" y="130" class="v mono">getRelation.json</text>
+
+    <rect class="box" x="330" y="70" width="230" height="86" rx="12"/>
+    <text x="350" y="100" class="k">2 · MODEL</text>
+    <text x="350" y="130" class="v mono">RelationshipDetails</text>
+
+    <rect class="box hot pulse" x="620" y="70" width="250" height="86" rx="12"/>
+    <text x="640" y="100" class="k" style="fill:#FA7343">3 · FLATTEN</text>
+    <text x="640" y="130" class="v mono">PBTreeViewDataHandler</text>
+
+    <rect class="box" x="930" y="70" width="230" height="86" rx="12"/>
+    <text x="950" y="100" class="k">4 · RENDER</text>
+    <text x="950" y="130" class="v mono">UITableView</text>
+  </g>
+  <path class="flow" d="M270 113 H330"/>
+  <path class="flow" d="M560 113 H620"/>
+  <path class="flow" d="M870 113 H930"/>
+  <text x="900" y="186" text-anchor="middle" class="mono" font-size="12" fill="#8b93a7">[PBTreeViewNodeItem]</text>
+
+  <!-- tap loop -->
+  <path class="back" d="M1045 156 V250 H745 V156"/>
+  <g class="sans">
+    <rect x="910" y="232" width="210" height="36" rx="18" fill="#0b0f17" stroke="#4cc38a" stroke-opacity=".6"/>
+    <text x="1015" y="255" text-anchor="middle" class="mono" font-size="12.5" fill="#4cc38a">tap → TreeNodeButtonClicked</text>
+    <rect x="640" y="232" width="250" height="36" rx="18" fill="#0b0f17" stroke="#4cc38a" stroke-opacity=".6"/>
+    <text x="765" y="255" text-anchor="middle" class="mono" font-size="12.5" fill="#4cc38a">refreshNodes() → RelodeTreeView</text>
+    <text x="40" y="300" font-size="14" fill="#8b93a7">Every tap toggles a node, re-flattens the visible tree and reloads the table. No custom view hierarchy — just cells.</text>
+  </g>
+</svg>

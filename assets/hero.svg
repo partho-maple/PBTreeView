@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="t d">
+  <title id="t">PBTreeView</title>
+  <desc id="d">An animated tree view expanding and collapsing inside an iPhone screen.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f17"/>
+      <stop offset="1" stop-color="#161b26"/>
+    </linearGradient>
+    <linearGradient id="swift" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FA7343"/>
+      <stop offset="1" stop-color="#F05138"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".06"/>
+    </pattern>
+    <clipPath id="screen"><rect x="0" y="0" width="300" height="356" rx="26"/></clipPath>
+  </defs>
+  <style>
+    .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .mono{font-family:SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+    .row text{font-size:15px;fill:#e6e9ef}
+    .row .sub{font-size:11px;fill:#8b93a7}
+    .arrow{transform-box:fill-box;transform-origin:center}
+    .a0{animation:a0 10s ease-in-out infinite}
+    .a1{animation:a1 10s ease-in-out infinite}
+    .r1{animation:r1 10s ease-out infinite}
+    .r4{animation:r4 10s ease-in-out infinite}
+    .r5{animation:r5 10s ease-in-out infinite}
+    .r2{animation:r2 10s ease-out infinite}
+    .r3{animation:r3 10s ease-out infinite}
+    .tap{transform-box:fill-box;transform-origin:center;opacity:0}
+    .t0{animation:t0 10s ease-out infinite}
+    .t1{animation:t1 10s ease-out infinite}
+    .leaf{animation:sway 6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+    .cursor{animation:blink 1s steps(1) infinite}
+    @keyframes a0{0%,7%{transform:rotate(0)}11%,74%{transform:rotate(90deg)}78%,100%{transform:rotate(0)}}
+    @keyframes a1{0%,33%{transform:rotate(0)}37%,60%{transform:rotate(90deg)}64%,100%{transform:rotate(0)}}
+    @keyframes r1{0%,10%{opacity:0;transform:translateX(-14px)}14%,74%{opacity:1;transform:translateX(0)}79%,100%{opacity:0;transform:translateX(-14px)}}
+    @keyframes r4{0%,13%{opacity:0;transform:translate(-14px,0)}17%,35%{opacity:1;transform:translate(0,0)}40%,61%{opacity:1;transform:translate(0,104px)}66%,74%{opacity:1;transform:translate(0,0)}79%,100%{opacity:0;transform:translate(-14px,0)}}
+    @keyframes r5{0%,16%{opacity:0;transform:translate(-14px,0)}20%,35%{opacity:1;transform:translate(0,0)}40%,61%{opacity:1;transform:translate(0,104px)}66%,74%{opacity:1;transform:translate(0,0)}79%,100%{opacity:0;transform:translate(-14px,0)}}
+    @keyframes r2{0%,39%{opacity:0;transform:translateX(-14px)}44%,59%{opacity:1;transform:translateX(0)}63%,100%{opacity:0;transform:translateX(-14px)}}
+    @keyframes r3{0%,42%{opacity:0;transform:translateX(-14px)}47%,59%{opacity:1;transform:translateX(0)}63%,100%{opacity:0;transform:translateX(-14px)}}
+    @keyframes t0{0%,4%{opacity:0;transform:scale(.4)}6%{opacity:.55;transform:scale(1)}10%{opacity:0;transform:scale(1.6)}71%{opacity:0;transform:scale(.4)}73%{opacity:.55;transform:scale(1)}77%,100%{opacity:0;transform:scale(1.6)}}
+    @keyframes t1{0%,30%{opacity:0;transform:scale(.4)}32%{opacity:.55;transform:scale(1)}36%{opacity:0;transform:scale(1.6)}57%{opacity:0;transform:scale(.4)}59%{opacity:.55;transform:scale(1)}63%,100%{opacity:0;transform:scale(1.6)}}
+    @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+    @keyframes blink{50%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}.r1,.r2,.r3,.r4,.r5{opacity:1}}
+  </style>
+
+  <rect width="1200" height="440" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="440" rx="18" fill="url(#dots)"/>
+
+  <!-- headline -->
+  <g class="sans">
+    <text x="80" y="118" font-size="15" letter-spacing="3" fill="#FA7343" font-weight="600">SWIFT · UIKIT · iOS</text>
+    <text x="78" y="186" font-size="68" font-weight="800" fill="#ffffff">PBTreeView</text>
+    <text x="80" y="232" font-size="24" fill="#c9cfdb">The <tspan class="mono" fill="#FA7343">UITreeView</tspan> Apple forgot to ship.</text>
+    <text x="80" y="266" font-size="17" fill="#8b93a7">Expand, collapse, nest as deep as you like —</text>
+    <text x="80" y="290" font-size="17" fill="#8b93a7">all on top of a plain <tspan class="mono" fill="#c9cfdb">UITableView</tspan>, in pure Swift.</text>
+  </g>
+  <g class="sans" font-size="14" font-weight="600">
+    <rect x="80" y="322" width="96" height="34" rx="17" fill="#F05138" fill-opacity=".16" stroke="#F05138" stroke-opacity=".5"/>
+    <text x="128" y="344" text-anchor="middle" fill="#FA7343">Swift 5</text>
+    <rect x="188" y="322" width="96" height="34" rx="17" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".18"/>
+    <text x="236" y="344" text-anchor="middle" fill="#e6e9ef">iOS 8+</text>
+    <rect x="296" y="322" width="176" height="34" rx="17" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".18"/>
+    <text x="384" y="344" text-anchor="middle" fill="#e6e9ef">Any tree-shaped data</text>
+    <rect x="484" y="322" width="124" height="34" rx="17" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".18"/>
+    <text x="546" y="344" text-anchor="middle" fill="#e6e9ef">Custom cells</text>
+  </g>
+
+  <!-- phone -->
+  <g transform="translate(800 30)">
+    <rect x="-12" y="-12" width="324" height="404" rx="44" fill="#05070b" stroke="#2a3142" stroke-width="2"/>
+    <g clip-path="url(#screen)" transform="translate(0 12)">
+      <rect width="300" height="356" fill="#f6f7f9"/>
+      <rect width="300" height="64" fill="#ffffff"/>
+      <rect y="63" width="300" height="1" fill="#e2e5ea"/>
+      <text x="150" y="42" text-anchor="middle" class="sans" font-size="17" font-weight="600" fill="#111827">Family Tree</text>
+      <rect x="120" y="8" width="60" height="6" rx="3" fill="#05070b"/>
+
+      <g class="sans">
+        <!-- row 0 : root -->
+        <g class="row" transform="translate(0 72)">
+          <rect width="300" height="48" fill="#ffffff"/><rect y="47" width="300" height="1" fill="#eceef2"/>
+          <g transform="translate(22 24)"><path class="arrow a0" d="M-4 -7 L5 0 L-4 7 Z" fill="#F05138"/></g>
+          <text x="40" y="22" style="fill:#111827;font-weight:600">It's Me</text>
+          <text x="40" y="38" class="sub">level 0 · 3 children</text>
+          <circle class="tap t0" cx="22" cy="24" r="18" fill="#F05138"/>
+        </g>
+        <!-- row 1 : Father -->
+        <g class="row" transform="translate(0 124)">
+          <g class="r1"><rect width="300" height="48" fill="#ffffff"/><rect y="47" width="300" height="1" fill="#eceef2"/>
+          <rect x="22" y="0" width="2" height="48" fill="#F05138" opacity=".25"/>
+          <g transform="translate(44 24)"><path class="arrow a1" d="M-4 -7 L5 0 L-4 7 Z" fill="#F05138"/></g>
+          <text x="62" y="22" style="fill:#111827">Father</text>
+          <text x="62" y="38" class="sub">level 1 · 2 children</text>
+          <circle class="tap t1" cx="44" cy="24" r="18" fill="#F05138"/></g>
+        </g>
+        <!-- rows inserted under Father -->
+        <g class="row" transform="translate(0 176)"><g class="r2">
+          <rect width="300" height="48" fill="#fbfbfc"/><rect y="47" width="300" height="1" fill="#eceef2"/>
+          <rect x="22" width="2" height="48" fill="#F05138" opacity=".25"/><rect x="44" width="2" height="48" fill="#F05138" opacity=".25"/>
+          <circle cx="66" cy="24" r="4" fill="#9aa3b5"/>
+          <text x="82" y="22" style="fill:#111827">Brother</text><text x="82" y="38" class="sub">level 2 · leaf</text>
+        </g></g>
+        <g class="row" transform="translate(0 228)"><g class="r3">
+          <rect width="300" height="48" fill="#fbfbfc"/><rect y="47" width="300" height="1" fill="#eceef2"/>
+          <rect x="22" width="2" height="48" fill="#F05138" opacity=".25"/><rect x="44" width="2" height="48" fill="#F05138" opacity=".25"/>
+          <circle cx="66" cy="24" r="4" fill="#9aa3b5"/>
+          <text x="82" y="22" style="fill:#111827">Sister</text><text x="82" y="38" class="sub">level 2 · leaf</text>
+        </g></g>
+        <!-- rows that get pushed down -->
+        <g class="row" transform="translate(0 176)"><g class="r4">
+          <rect width="300" height="48" fill="#ffffff"/><rect y="47" width="300" height="1" fill="#eceef2"/>
+          <rect x="22" width="2" height="48" fill="#F05138" opacity=".25"/>
+          <g transform="translate(44 24)"><path d="M-4 -7 L5 0 L-4 7 Z" fill="#F05138"/></g>
+          <text x="62" y="22" style="fill:#111827">Mother</text><text x="62" y="38" class="sub">level 1 · 4 children</text></g>
+        </g>
+        <g class="row" transform="translate(0 228)"><g class="r5">
+          <rect width="300" height="48" fill="#ffffff"/><rect y="47" width="300" height="1" fill="#eceef2"/>
+          <rect x="22" width="2" height="48" fill="#F05138" opacity=".25"/>
+          <circle cx="44" cy="24" r="4" fill="#9aa3b5"/>
+          <text x="62" y="22" style="fill:#111827">Spouse</text><text x="62" y="38" class="sub">level 1 · leaf</text></g>
+        </g>
+      </g>
+    </g>
+    <rect x="110" y="372" width="80" height="5" rx="2.5" fill="#2a3142"/>
+  </g>
+
+  <!-- tiny code caption -->
+  <g class="mono" font-size="13" fill="#8b93a7">
+    <text x="80" y="398">tableView.reloadData() <tspan fill="#FA7343">// that's the whole trick</tspan><tspan class="cursor" fill="#FA7343"> ▍</tspan></text>
+  </g>
+</svg>
