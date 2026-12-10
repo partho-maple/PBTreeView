@@ -29,7 +29,6 @@
   <a href="#how-it-works">How it works</a> •
   <a href="#setup-and-usage">Setup</a> •
   <a href="#customisation">Customisation</a> •
-  <a href="#up-next">Up next</a> •
   <a href="#contributing">Contributing</a>
 </p>
 
@@ -143,12 +142,6 @@ NotificationCenter.default.addObserver(self, selector: #selector(relodeTreeView(
 | --- | --- |
 | **Setting up `UITableViewCell` and `UITableView`** | Create your own `UITableViewCell` custom subclass for the TreeView node. See [`PBTreeViewTableCell.swift`](PBTreeVIew/PBTreeVIew/Classes/UI/PBTreeView/PBTreeViewTableCell.swift). |
 | **Setting up custom data model** | Just replace `Relations` and `RelationshipDetails` object with your own with proper changes and requirements. |
-
-## Up Next
-
-- [ ] Dynamic addition and deletion of tree node.
-- [ ] Dynamic Data Container
-- [ ] Dynamic View Holder
 
 ## Contributing
 
